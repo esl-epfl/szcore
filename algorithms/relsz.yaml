@@ -1,6 +1,6 @@
 title: "RelSz: causal patient-relative seizure detector"
 short_title: "RelSz"
-image: "ghcr.io/guhanvenkat10/relsz:0.2.0"
+image: "ghcr.io/guhan-venkat/relsz:0.2.0"
 version: "0.2.0"
 date_released: "2026-10-06"
 authors:
@@ -30,7 +30,7 @@ abstract: >-
   present version was chosen over it on that comparison. Input: 19 channel
   10-20 EEG or 18 channel bipolar EEG at 256 Hz. The algorithm runs on a CPU.
 license: "CC-BY-NC-4.0"
-repository: "https://github.com/guhanvenkat10/relsz"
+repository: "https://github.com/guhan-venkat/relsz"
 datasets:
   - Physionet Siena Scalp EEG
   - SeizeIT2
