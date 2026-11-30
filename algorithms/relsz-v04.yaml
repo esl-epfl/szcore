@@ -1,0 +1,39 @@
+title: "RelSz 0.4: causal patient-relative seizure detector with level-invariant absolute input and electrode consensus"
+short_title: "RelSz-0.4"
+image: "ghcr.io/guhan-venkat/relsz:0.4.0"
+version: "0.4.0"
+date_released: "2026-11-30"
+authors:
+  - given_names: Guhan
+    family_names: Venkat
+    affiliation: Independent
+    email: guhan.venkatachalapathi@gmail.com
+abstract: >-
+  RelSz 0.4.0 is a causal seizure detector for scalp EEG trained on the TUH EEG
+  Seizure Corpus, designed for fewer false alarms than RelSz 0.3.0. Each of the
+  18 longitudinal bipolar derivations is converted to a log power spectrum (2 s
+  window, 1 s step, 40 bands of 1 Hz from 0.5 to 40.5 Hz). The networks receive
+  two views of it: the spectrum minus the median of the same channel and band
+  over the preceding five minutes, and the absolute spectrum standardised with
+  training-set constants. During training one random shift of the overall level
+  was added to the absolute view in every window, so that the networks do not
+  rely on the recording's amplitude. Nine small causal convolutional networks
+  (three channel-set networks, three with a left-right asymmetry branch, three
+  trained with an auxiliary per-channel target) are averaged. The ensemble is
+  run once for each of the 19 electrodes with that electrode's derivations
+  removed, and the score of each second is the minimum over these runs, so an
+  alarm cannot rest on a single electrode. An alarm is on while the 3 s mean of
+  the score is at or above 0.8; no alarm in the first 60 s; only past samples
+  are used. Trained on the TUSZ v2.0.6 training set only (579 patients); the
+  method, ensemble and rule were chosen on the TUSZ development set, with
+  minimum scores on the Siena Scalp EEG Database (14 adults) and 7 CHB-MIT
+  patients as conditions. On the 43 patients of the TUSZ v2.0.6 evaluation set,
+  read once after the model was frozen, the event-based F1 was 0.704
+  (sensitivity 0.70, precision 0.87, 3.2 false alarms per 24 h, median latency
+  14 s, szcore-evaluation 0.0.7, mean over subjects). Input: 19 channel 10-20
+  EEG or 18 channel bipolar EEG at 256 Hz. Runs on a CPU (about 90 s per
+  recording hour with ten threads).
+license: "CC-BY-NC-4.0"
+repository: "https://github.com/guhan-venkat/relsz"
+datasets:
+  - TUH Seizure Corpus
