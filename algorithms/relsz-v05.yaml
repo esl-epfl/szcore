@@ -1,0 +1,34 @@
+title: "RelSz 0.5: two-key causal seizure detector (patient-relative networks confirmed by an electrode-robust, level-invariant ensemble)"
+short_title: "RelSz-0.5"
+image: "ghcr.io/guhan-venkat/relsz:0.5.0"
+version: "0.5.0"
+date_released: "2026-11-30"
+authors:
+  - given_names: Guhan
+    family_names: Venkat
+    affiliation: Independent
+    email: guhan.venkatachalapathi@gmail.com
+abstract: >-
+  RelSz 0.5.0 is a causal seizure detector for scalp EEG trained on the TUH EEG
+  Seizure Corpus. It combines two scores computed from the same log power
+  spectra of the 18 longitudinal bipolar derivations (2 s window, 1 s step, 40
+  bands of 1 Hz). Key 1 is the average of the nine networks of RelSz 0.3.0,
+  which read each spectrum minus the median of the same channel and band over
+  the preceding five minutes. Key 2 is RelSz 0.4.0: nine networks that also read
+  the absolute spectrum (trained with random shifts of its overall level, so
+  that amplitude is not used), run once for each of the 19 electrodes with that
+  electrode removed, taking the minimum over these runs. An alarm is on while
+  the 3 s means of both keys are at or above 0.8; no alarm in the first 60 s;
+  only past samples are used. All networks were trained on the TUSZ v2.0.6
+  training set only (579 patients); the rule was chosen on the TUSZ development
+  set by two-fold cross-validation over patients, with minimum scores on the
+  Siena Scalp EEG Database (14 adults) and 7 CHB-MIT patients as conditions. On
+  the 43 patients of the TUSZ v2.0.6 evaluation set, read once after the model
+  was frozen, the event-based F1 was 0.720 (sensitivity 0.68, precision 0.91,
+  1.9 false alarms per 24 h, median latency 16 s, szcore-evaluation 0.0.7, mean
+  over subjects). Input: 19 channel 10-20 EEG or 18 channel bipolar EEG at
+  256 Hz. Runs on a CPU (about 80-90 s per recording hour with eight threads).
+license: "CC-BY-NC-4.0"
+repository: "https://github.com/guhan-venkat/relsz"
+datasets:
+  - TUH Seizure Corpus

@@ -1,0 +1,40 @@
+title: "RelSz-TUSZ: causal patient-relative seizure detector trained on TUSZ"
+short_title: "RelSz-TUSZ"
+image: "ghcr.io/guhan-venkat/relsz:0.3.0"
+version: "0.3.0"
+date_released: "2026-11-28"
+authors:
+  - given_names: Guhan
+    family_names: Venkat
+    affiliation: Independent
+    email: guhan.venkatachalapathi@gmail.com
+abstract: >-
+  RelSz-TUSZ is version 0.3.0 of RelSz, a causal seizure detector for scalp
+  EEG, trained on the TUH EEG Seizure Corpus. The signal path is that of RelSz
+  0.2.0. Each of the 18 longitudinal bipolar derivations is converted to a log
+  power spectrum (2 s window, 1 s step, 40 bands of 1 Hz from 0.5 to 40.5 Hz),
+  and the median of the same channel and band over the preceding five minutes
+  is subtracted, so that the input describes the EEG relative to the recent
+  baseline of the same recording. Nine small convolutional networks with causal
+  temporal convolutions are averaged (900,969 parameters in total). Three
+  encode each channel separately and pool over the channels present. Three
+  additionally receive the difference between homologous left and right
+  derivations. Three have the first structure and were trained with an
+  auxiliary per-channel seizure target that is not used at inference. An alarm
+  is on while the probability is at or above 0.9. No alarm is raised in the
+  first 60 s of a recording. Only past samples are used. The networks were
+  trained on the training set of TUSZ v2.0.6 only (579 patients). The ensemble
+  and the alarm rule were chosen on the TUSZ development set, with minimum
+  scores on the Siena Scalp EEG Database (14 adults) and on 7 CHB-MIT patients
+  as conditions of the choice; no recordings from Siena or CHB-MIT were used
+  for training. On the 43 patients of the TUSZ v2.0.6 evaluation set, read
+  once after the model was frozen, the event-based F1 was 0.686 (sensitivity
+  0.86, precision 0.72, 9.7 false alarms per 24 h, median latency 15 s,
+  szcore-evaluation 0.0.7, mean over subjects), against 0.476 for
+  SeizureTransformer run from its public container on the same patients.
+  Input: 19 channel 10-20 EEG or 18 channel bipolar EEG at 256 Hz. The
+  algorithm runs on a CPU.
+license: "CC-BY-NC-4.0"
+repository: "https://github.com/guhan-venkat/relsz"
+datasets:
+  - TUH Seizure Corpus
