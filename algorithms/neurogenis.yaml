@@ -1,0 +1,32 @@
+---
+title: "Neurogenis"
+short_title: "Neurogenis"
+image: "ghcr.io/samerzumot/seizure-ai/szcore:neurogenis-v37"
+version: "3.7.0"
+date_released: "2026-12-05"
+authors:
+  - given_names: "Samer"
+    family_names: "Zumot"
+    affiliation: "Neurogenis"
+abstract: >-
+  Neurogenis is a 3-way orthogonal bidirectional raw-EDF seizure detection
+  ensemble combining (1) CBraMod Common Average Reference (TUEG 19-channel
+  topographic ordering, physical uV/100 scale), (2) CBraMod 18-channel
+  Double-Banana Bipolar (unlocked ACPE positional encoding, uV/100 scale), and
+  (3) a fast stride-4 Joint Spatio-Temporal ResNet-UNet (adaptive 25th-percentile
+  RMS normalized scale for cross-age pediatric/adult generalization). All three
+  backbones pair with +-62s bidirectional dilated TCN temporal heads exported as
+  decoupled split ONNX graphs with O(1)-RAM 1-hour streaming for long-term EMU
+  recordings and automatic unipolar/10-10/bipolar montage standardization.
+  Trained strictly on adult TUSZ train+dev, TUAR (0/43 TUSZ eval patient
+  overlap), and HMS IIIC with zero Siena or CHB-MIT training data; ensemble
+  temperatures, weights, and thresholds were locked strictly on TUSZ validation.
+  Evaluated locally with szcore-evaluation (avg_per_subject=True), Neurogenis
+  achieves 0.712 Macro F1 (0.830 pooled F1, 3.58 FP/day, 0.966 AUROC) on the
+  880-file TUSZ eval set and 0.567 zero-shot Macro F1 (1.65 FP/day, 0.970 AUROC)
+  on 40 Siena recordings.
+license: "MIT"
+datasets:
+  - "TUH Seizure Corpus"
+  - "TUH Artifact Corpus"
+  - "HMS Harmful Brain Activity"
