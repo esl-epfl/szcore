@@ -1,0 +1,37 @@
+---
+title: "Neurogenis-EMU"
+short_title: "Neurogenis-EMU"
+image: "ghcr.io/samerzumot/seizure-ai/szcore:neurogenis-emu-v38"
+version: "3.8.0"
+date_released: "2026-12-06"
+authors:
+  - given_names: "Samer"
+    family_names: "Zumot"
+    affiliation: "Neurogenis"
+abstract: >-
+  Neurogenis-EMU (v3.8.0) is a multi-center EMU extension of the Neurogenis
+  3-way orthogonal raw-EDF seizure detection ensemble designed for long-term
+  epilepsy monitoring unit recordings across adult and pediatric cohorts. It
+  combines (1) a scale-invariant CBraMod Common Average Reference backbone
+  (TUEG 19-channel topographic order, adaptive 25th-percentile RMS / 5 scaling
+  matching CBraMod pretraining amplitude while eliminating low-voltage focal
+  and cross-age gain drift), (2) a stride-4 Joint Spatio-Temporal ResNet-UNet
+  (CAR, adaptive RMS scaling), and (3) a CBraMod 18-channel Double-Banana
+  Bipolar backbone (unlocked ACPE positional encoding, physical uV/100 scale),
+  paired with +-62s bidirectional dilated TCN temporal heads, decoupled split
+  ONNX inference, O(1)-RAM 1-hour streaming, and temperature-calibrated
+  clamped-logit fusion with gated background baseline normalization. Trained
+  jointly on adult TUSZ train+dev, TUAR (strictly excluding all 43 TUSZ eval
+  patients), HMS IIIC, and PhysioNet Siena Scalp EEG (balanced multi-center
+  sampling with zero CHB-MIT, Dianalund, or SeizeIT training data); ensemble
+  temperatures, weights, and operating thresholds were locked strictly on
+  patient-disjoint TUSZ validation. Evaluated locally with szcore-evaluation
+  (avg_per_subject=True), Neurogenis-EMU achieves 0.724 Macro F1 (0.972 AUROC,
+  6.43 FP/day) on the 880-file TUSZ eval set and 0.881 Macro F1 (0.997 AUROC,
+  1.06 FP/day) across all 14 Siena subjects.
+license: "MIT"
+datasets:
+  - "TUH Seizure Corpus"
+  - "TUH Artifact Corpus"
+  - "HMS Harmful Brain Activity"
+  - "Physionet Siena Scalp EEG"
