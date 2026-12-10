@@ -1,0 +1,37 @@
+title: "RelSz Open: causal two-key seizure detector, networks trained only on openly licensed EEG"
+short_title: "RelSz-Open"
+image: "ghcr.io/dhruvjain35/relsz-open:0.1.0"
+version: "0.1.0"
+date_released: "2026-12-09"
+authors:
+  - given_names: Dhruv
+    family_names: Jain
+  - given_names: Guhan
+    family_names: Venkat
+    affiliation: Independent
+abstract: >-
+  RelSz Open uses the architecture, training recipe and alarm rule of RelSz
+  0.5.0, with networks retrained without any TUH data, only on openly licensed
+  recordings: the Siena Scalp EEG Database (14 adults, CC BY 4.0), 7 CHB-MIT
+  patients (chb02, 03, 05, 10, 13, 16, 22; ODC-By) and SeizeIT2 (125 patients,
+  CC0; behind-the-ear channels, key 1 only). Two scores are computed from the
+  log power spectra of the 18 longitudinal bipolar derivations (2 s window, 1 s
+  step, 40 bands of 1 Hz). Key 1 averages three networks reading each spectrum
+  relative to the median of the same channel and band over the preceding five
+  minutes. Key 2 averages three networks that also read the standardised
+  absolute spectrum, run once for each of the 19 electrodes with that electrode
+  removed, taking the minimum. In each key, one of the three networks also
+  reads differences between homologous left and right derivations. An alarm is
+  on while the 3 s means of both keys are at or above 0.8, never in the first
+  60 s; only past samples are used. The alarm rule is RelSz 0.5.0's, unchanged
+  (it was chosen on the TUSZ development set); no network saw TUH data, and
+  nothing was tuned on SeizeIT1 or Dianalund. Development (4-fold
+  cross-validation over the 21 scalp patients, one network per key, plan fixed
+  before training): event F1 0.61 on Siena (0.08 false alarms per 24 h) and
+  0.59 on the 7 CHB-MIT patients (3.2 per 24 h), mean over patients. Input: 19
+  channel 10-20 EEG or 18 channel bipolar EEG at 256 Hz. Runs on a CPU.
+license: "CC-BY-NC-4.0"
+datasets:
+  - Physionet Siena Scalp EEG
+  - Physionet CHB-MIT Scalp EEG dataset
+  - KU Leuven SeizeIT2
