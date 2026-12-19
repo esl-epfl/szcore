@@ -1,0 +1,25 @@
+---
+# Description of a seizure detection algorithm (SzCORE schema: config/schema.json of esl-epfl/szcore)
+title: "Detach-ROCKET Ensemble, 5-fold vote (Shou et al., 2025)"
+short_title: "D-ROCKET Ens. vote"
+image: "ghcr.io/mostafam99/drocket-ensemble-vote-szcore:1.0"
+authors:  # group 4 team member who implemented the paper. The paper's authors are credited in the title and abstract
+  - given_names: Mostafa
+    family_names: Ebid
+    affiliation: EPFL
+version: "1.0"
+date_released: "2026-12-17"
+abstract: >
+  A majority vote of five Detach-ROCKET Ensembles, the model of Shou, Fransén and Uribarri, "Computationally Efficient
+  and Generalizable Machine Learning Algorithms for Seizure Detection from EEG Signals" (NeurIPS 2025 TS4H workshop),
+  which we retrained with the authors' code; the vote is our addition. The EEG is resampled to 128 Hz and cut into back-to-back 8 s windows of 19 channels. Each window is
+  classified by the 5 fold models of our 5-fold cross-validation on TUSZ (each trained on a different 80% of its
+  subjects), and is a seizure when at least 3 of them flag it; touching seizure windows are merged into one event.
+  Each fold model is an ensemble of 8 Detach-ROCKET models (10,000 MiniRocket kernels each, pruned by sequential
+  feature detachment, then a ridge classifier).
+license: MIT
+repository: https://github.com/cheimatouihri/szCORE_benchmark
+
+# List all datasets that were used to train this algorithm
+datasets:
+  - TUH Seizure Corpus
